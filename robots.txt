@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maje3sqash-cmyk.github.io/telecom-yemen/sitemap.xml
