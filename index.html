@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35"><meta name="description" content="تيليكوم - اطلب رصيدك وباقتك بسهولة عبر واتساب">
+<title>تيليكوم | شحن وباقات</title>
+<style>
+:root{--navy:#071b35;--blue:#1264d8;--cyan:#25c4d7;--ink:#14243b;--muted:#6d7b90;--bg:#f3f7fc;--line:#e3eaf3}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}
+header{background:linear-gradient(125deg,#071b35,#103d72);color:#fff;padding:24px max(5vw,18px) 68px}
+nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:900;letter-spacing:.3px}.logo span{color:#39d2df}.navtag{font-size:13px;color:#c7d8ed}
+.hero{max-width:1100px;margin:42px auto 0}.hero h1{font-size:clamp(28px,5vw,46px);margin:0 0 14px;line-height:1.35}.hero p{color:#d2e0f0;max-width:560px;line-height:1.9;margin:0}
+main{max-width:1100px;margin:-35px auto 60px;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 14px 40px #16395b12}
+h2{font-size:21px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 20px}
+.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.network{border:1px solid var(--line);border-radius:14px;padding:16px 10px;background:#fff;cursor:pointer;text-align:center;transition:.2s;color:var(--ink)}.network strong{display:block;font-size:16px;margin-bottom:6px}.network small{color:var(--muted)}.network.active{border:2px solid var(--blue);background:#edf5ff;color:#0b55b9}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.offer{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfdff}.offer b{display:block;margin-bottom:7px}.offer p{font-size:13px;color:var(--muted);line-height:1.7;margin:0 0 12px}.offer button{border:0;background:#eaf3ff;color:#155ab5;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:bold}
+.formpanel{margin-top:18px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:bold}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ef;border-radius:11px;padding:13px;background:#fff;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1264d81a}.field textarea{min-height:85px;resize:vertical}.send{width:100%;margin-top:18px;border:0;border-radius:12px;background:#16a66a;color:#fff;padding:15px;font-weight:bold;font-size:16px;cursor:pointer}.send:hover{background:#128c59}.hint{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}.status{font-size:13px;color:#16744d;margin-top:10px;min-height:20px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 18px 30px}
+@media(max-width:700px){.networks{grid-template-columns:repeat(2,1fr)}.offers{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{margin-top:30px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">تيلي<span>كوم</span></div><div class="navtag">خدمات الاتصالات والشحن</div></nav><section class="hero"><h1>رصيدك وباقتك، <span style="color:#39d2df">بخطوات أسهل</span></h1><p>اختر شبكتك والخدمة التي تريدها، ثم أرسل طلبك مباشرة عبر واتساب. سنتواصل معك لتأكيد التفاصيل والسعر قبل التنفيذ.</p></section></header>
+<main>
+<section class="panel"><h2>اختر شبكة الاتصالات</h2><p class="sub">حدد الشريحة لعرض الخدمات المتاحة.</p>
+<div class="networks" id="networks">
+<button class="network active" data-net="يمن موبايل"><strong>يمن موبايل</strong><small>CDMA</small></button>
+<button class="network" data-net="سبأفون"><strong>سبأفون</strong><small>GSM</small></button>
+<button class="network" data-net="YOU"><strong>YOU</strong><small>GSM</small></button>
+<button class="network" data-net="واي"><strong>واي</strong><small>إنترنت</small></button>
+</div>
+<div class="offers" id="offers"></div>
+</section>
+<section class="panel formpanel"><h2>إرسال طلبك</h2><p class="sub">املأ البيانات التالية وسيتم تجهيز رسالة واتساب تحتوي على طلبك.</p>
+<form id="orderForm"><div class="fields">
+<div class="field"><label for="customer">الاسم</label><input id="customer" name="customer" placeholder="اكتب اسمك" required></div>
+<div class="field"><label for="phone">رقم جوالك</label><input id="phone" name="phone" type="tel" inputmode="tel" placeholder="مثال: 77xxxxxxx" required></div>
+<div class="field"><label for="network">الشريحة</label><select id="network" name="network"><option>يمن موبايل</option><option>سبأفون</option><option>YOU</option><option>واي</option></select></div>
+<div class="field"><label for="service">نوع الطلب</label><select id="service" name="service"><option>رصيد</option><option>باقة إنترنت</option><option>باقة مكالمات</option><option>خدمة أخرى</option></select></div>
+<div class="field full"><label for="details">الباقة أو مبلغ الرصيد المطلوب</label><input id="details" name="details" placeholder="اكتب اسم الباقة أو مبلغ الرصيد" required></div>
+<div class="field full"><label for="notes">ملاحظات (اختياري)</label><textarea id="notes" name="notes" placeholder="أي تفاصيل إضافية"></textarea></div>
+</div><button class="send" type="submit">إرسال الطلب عبر واتساب　↗</button><div class="status" id="status" aria-live="polite"></div></form>
+<p class="hint">تنبيه: أسماء الخدمات المعروضة للتوجيه فقط، والأسعار والعروض تتغير حسب الشبكة والتوقيت. يتم تأكيد السعر والتوفر معك عبر واتساب قبل تنفيذ الطلب.</p>
+</section>
+</main><footer>© <span id="year"></span> تيليكوم — خدمة طلبات الشحن والباقات</footer>
+<script>
+const catalog={
+"يمن موبايل":[["شحن رصيد","اطلب مبلغ الرصيد الذي تحتاجه، وسيتم تأكيد المبلغ والتكلفة."],["باقات إنترنت","اختر اسم أو حجم باقة الإنترنت المطلوبة."],["باقات مكالمات","اطلب باقة المكالمات المناسبة لاستخدامك."]],
+"سبأفون":[["شحن رصيد","اطلب مبلغ الرصيد المطلوب."],["باقات إنترنت","اكتب اسم أو حجم باقة الإنترنت."],["باقات مكالمات","اطلب باقة المكالمات التي تريدها."]],
+"YOU":[["شحن رصيد","اطلب مبلغ الرصيد المطلوب."],["باقات إنترنت","اختر باقة الإنترنت التي تناسبك."],["باقات مكالمات","اطلب باقة المكالمات المطلوبة."]],
+"واي":[["خدمات الإنترنت","استفسر عن الباقات أو تجديد الاشتراك."],["تجديد اشتراك","اكتب بيانات الاشتراك والخطة المطلوبة."],["طلب خدمة","اكتب الخدمة التي تحتاجها."]]
+};
+let selected="يمن موبايل";
+const networkSelect=document.getElementById("network"), serviceSelect=document.getElementById("service"), details=document.getElementById("details");
+function render(){document.querySelectorAll(".network").forEach(b=>b.classList.toggle("active",b.dataset.net===selected));networkSelect.value=selected;document.getElementById("offers").innerHTML=catalog[selected].map(([name,desc])=>'<article class="offer"><b>'+name+'</b><p>'+desc+'</p><button type="button" data-service="'+name+'">اختيار الخدمة</button></article>').join("");document.querySelectorAll("[data-service]").forEach(b=>b.addEventListener("click",()=>{const v=b.dataset.service;serviceSelect.value=v.includes("إنترنت")||v.includes("الإنترنت")||v.includes("اشتراك")?"باقة إنترنت":v.includes("مكالمات")?"باقة مكالمات":v.includes("رصيد")?"رصيد":"خدمة أخرى";details.value=v;details.focus()}))}
+document.querySelectorAll(".network").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.net;render()}));networkSelect.addEventListener("change",()=>{selected=networkSelect.value;render()});
+document.getElementById("orderForm").addEventListener("submit",e=>{e.preventDefault();const data=new FormData(e.currentTarget);const msg=["طلب جديد من موقع تيليكوم","الاسم: "+data.get("customer"),"رقم الجوال: "+data.get("phone"),"الشريحة: "+data.get("network"),"نوع الطلب: "+data.get("service"),"الباقة/الرصيد: "+data.get("details"),"ملاحظات: "+(data.get("notes")||"لا يوجد")].join("\n");document.getElementById("status").textContent="سيتم فتح واتساب لإرسال الطلب. اضغط إرسال داخل واتساب لتأكيده.";window.open("https://wa.me/967770914162?text="+encodeURIComponent(msg),"_blank","noopener")});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body></html>
